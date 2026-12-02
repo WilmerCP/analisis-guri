@@ -2,7 +2,7 @@ import xarray as xr
 import matplotlib.pyplot as plt
 import pandas as pd
 
-ds = xr.open_dataset("data.grib", engine="cfgrib")
+ds = xr.open_dataset("data/glofas_1993.grib", engine="cfgrib")
 #print(ds)
 ds = ds.assign_coords(longitude=(((ds.longitude + 180) % 360) - 180))  # pasa a -180/180
 
