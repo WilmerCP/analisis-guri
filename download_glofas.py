@@ -7,7 +7,7 @@ client = cdsapi.Client(
 )
 dataset = "cems-glofas-historical"
 
-year= "2015"
+year= "2010"
 
 os.makedirs("data", exist_ok=True)
 
