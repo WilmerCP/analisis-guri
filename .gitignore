@@ -3,3 +3,5 @@ __pycache__/
 .venv/
 *idx
 glofas_punto.csv
+*.part
+*.lock
