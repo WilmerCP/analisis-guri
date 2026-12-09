@@ -24,7 +24,8 @@ os.makedirs("figures", exist_ok=True)
 master = np.random.SeedSequence(42)
 seed_main, seed_conv, seed_w0, seed_sens, seed_curve = master.spawn(5)
 
-fits, dists, levels = mc.setup()
+# Fitted MLE parameters and rank-matching levels are hardcoded in monte_carlo.py
+dists, levels = mc.make_dists(), mc.LEVELS
 print(f"Q_max = {mc.Q_MAX:.0f} m3/s | demand = {mc.DEMAND_MW:.0f} MW ({mc.DEMAND_GWH:.0f} GWh/yr)")
 
 
@@ -56,15 +57,17 @@ print(headline.round(3).to_string(index=False))
 C_REF = headline.loc[headline["constraint"] == "monthly", "C_quantile"].item()
 
 # ---------- 2. Estimator comparison and convergence over N ----------
+# seconds_per_run times only the sampling + simulation (mc.run), on every run
 rows = []
 children = seed_conv.spawn(len(N_LIST))
 for n, ss in zip(N_LIST, children):
     for sampler, ss_s in zip(mc.SAMPLERS, ss.spawn(3)):
-        t0 = time.perf_counter()
         for ss_r in ss_s.spawn(RUNS):
             r = np.random.default_rng(ss_r)
-            rows.append({"N": n, "sampler": sampler, **summarise(mc.run(sampler, n, dists, levels, r), C_REF)})
-        rows[-1]["seconds_per_run"] = (time.perf_counter() - t0) / RUNS
+            t0 = time.perf_counter()
+            p = mc.run(sampler, n, dists, levels, r)
+            dt = time.perf_counter() - t0
+            rows.append({"N": n, "sampler": sampler, "seconds_per_run": dt, **summarise(p, C_REF)})
 conv = pd.DataFrame(rows)
 conv.to_csv("results/estimator_runs.csv", index=False)
 
@@ -106,7 +109,7 @@ def sens_case(name, value, dists_=dists, w=3, demand=mc.DEMAND_MW, alpha=ALPHA, 
             "C_annual_mean": np.mean(res["annual"]), "C_annual_std": np.std(res["annual"], ddof=1)}
 
 cases = [("baseline", "selected families", {})]
-cases += [("family", f, {"dists_": mc.select(fits, f)}) for f in mc.FAMILIES]
+cases += [("family", f, {"dists_": mc.make_dists(f)}) for f in mc.FAMILIES]
 cases += [("w", w, {"w": w}) for w in (0, 6)]
 cases += [("demand_GWh", g, {"demand": g * 1e3 / mc.HOURS_YEAR}) for g in (50_000, 55_000, 60_000)]
 cases += [("alpha", a, {"alpha": a}) for a in (0.90, 0.99)]

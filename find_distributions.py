@@ -69,3 +69,11 @@ print(tabla["ganadora"].value_counts())
 print("\nMeses con ventaja < 2 (empate práctico):", tabla.loc[tabla["ventaja"] < 2, "mes"].tolist())
 
 tabla.to_csv("ajuste_12_meses.csv", index=False)
+
+# ---------- Parámetros de los 12 meses (para pegar en monte_carlo.py) ----------
+print("\nPARAMS = {")
+for m in range(1, 13):
+    items = ", ".join(f'"{f}": ({float(a)!r}, {float(b)!r})' for f, (a, b) in params[m].items())
+    print(f"    {m}: {{{items}}},")
+print("}")
+print("\nWINNER =", dict(zip(tabla["mes"], tabla["ganadora"])))
