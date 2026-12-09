@@ -1,0 +1,71 @@
+[PASS] Q_max from Eq. (6)
+        expected: ≈ 8390 m3/s
+        got:      8389.9 m3/s
+[PASS] Power at Q_max and design head = installed capacity
+        expected: 10000 MW
+        got:      10000.000000 MW
+[PASS] Demand option A
+        expected: ≈ 6535.3 MW
+        got:      6535.3 MW
+[PASS] MLE Lognormal recovers (shape, scale), n = 20000
+        expected: [5.e-01 2.e+03] (rel. error < 3 %)
+        got:      [4.970000e-01 1.988738e+03] (rel. error 0.59%)
+[PASS] MLE Gamma recovers (shape, scale), n = 20000
+        expected: [  3. 600.] (rel. error < 3 %)
+        got:      [  3.005 594.775] (rel. error 0.87%)
+[PASS] MLE Weibull recovers (shape, scale), n = 20000
+        expected: [2.5e+00 4.0e+03] (rel. error < 3 %)
+        got:      [2.506000e+00 4.009173e+03] (rel. error 0.24%)
+[PASS] Lognormal closed form >= numeric optimum
+        expected: ll_closed >= -275.778388
+        got:      -275.778388
+[PASS] Inverse transform follows F (KS test)
+        expected: p-value > 0.01
+        got:      p = 0.279
+[PASS] Antithetic pairs: u + (1-u) = 1
+        expected: all sums = 1
+        got:      max |sum-1| = 0.0e+00
+[PASS] Stratified: exactly one draw per stratum and month
+        expected: 12 x 1000 strata with count 1
+        got:      min 1, max 1
+[PASS] crude: shape and range
+        expected: (2000, 12) in [0, 1)
+        got:      (2000, 12), [0.0000, 0.9999]
+[PASS] antithetic: shape and range
+        expected: (2000, 12) in [0, 1)
+        got:      (2000, 12), [0.0000, 1.0000]
+[PASS] stratified: shape and range
+        expected: (2000, 12) in [0, 1)
+        got:      (2000, 12), [0.0001, 1.0000]
+[PASS] Power never exceeds installed capacity
+        expected: <= 10000 MW
+        got:      max 10000.0 MW
+[PASS] Power is non-negative
+        expected: >= 0
+        got:      min 115.9 MW
+[PASS] Power increases with the uniform u (fixed level)
+        expected: non-decreasing
+        got:      non-decreasing
+[PASS] R(C) is non-decreasing in C
+        expected: non-decreasing
+        got:      R from 0.000 to 1.000
+[PASS] MILP optimum = exact quantile
+        expected: 6129.677 MW
+        got:      6129.677 MW
+[PASS] Bisection within tolerance of the optimum
+        expected: [6129.68, 6130.68] MW
+        got:      6130.25 MW, 13 iterations
+[PASS] Bisection iterations = ceil(log2(range / tol))
+        expected: 13
+        got:      13
+[PASS] Constraint satisfied at the optimum
+        expected: >= 0.95
+        got:      0.9500
+[PASS] Constraint violated just below the optimum
+        expected: < 0.95
+        got:      0.9493
+[PASS] Toy problem: 5 scenarios, alpha = 0.8 -> 4th smallest deficit
+        expected: 4.0
+        got:      4.0
+
+23/23 tests passed
